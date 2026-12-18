@@ -1,106 +1,146 @@
-# Personal AI Assistant
+# Personal AI Assistant — Shaxsiy AI Yordamchi
 
-A terminal-based AI personal assistant built with Python, LangChain, LangGraph, and Claude.
+Python, Claude AI, LangChain, LangGraph, RAG va PySide6 yordamida yaratilgan shaxsiy sun’iy intellekt yordamchisi.
 
-It can answer questions, perform calculations, retrieve current weather and time information, and search a local knowledge base using Retrieval-Augmented Generation (RAG).
+Loyiha dastlab terminal orqali ishlaydigan AI yordamchi sifatida boshlangan. Keyinchalik unga Windows uchun grafik desktop interfeysi qo‘shilgan.
 
-## Features
+## Loyiha haqida
 
-- **AI Chat:** Communicate with Claude using natural language.
-- **Calculator:** Solve mathematical expressions safely.
-- **Time Tool:** Get the current date and time in the Tashkent timezone.
-- **Weather Tool:** Retrieve current weather information for a city using Open-Meteo.
-- **RAG Knowledge Base:** Search local documents using semantic similarity.
-- **Conversation Memory:** Maintain conversation context during the current terminal session.
+Personal AI Assistant — foydalanuvchining kundalik vazifalarini tabiiy til orqali bajarishiga yordam beradigan shaxsiy AI ilovasi.
 
-## Technologies
+Loyiha katta til modelini (LLM) amaliy vositalar va lokal bilimlar bazasi bilan birlashtiradi. Foydalanuvchi yordamchi bilan terminal yoki desktop interfeysi orqali suhbatlashishi mumkin.
 
-| Technology | Purpose |
+## Asosiy imkoniyatlar
+
+- **AI Chat:** Claude AI yordamida tabiiy tilda suhbat.
+- **LangGraph Agent:** vositalarni tanlash va bajarish uchun agent ish jarayoni.
+- **Kalkulyator:** matematik hisob-kitoblarni bajarish.
+- **Vaqt vositasi:** Asia/Tashkent vaqt mintaqasi bo‘yicha sana va vaqtni aniqlash.
+- **Ob-havo:** Open-Meteo orqali ob-havo ma’lumotlarini olish.
+- **RAG bilimlar bazasi:** lokal hujjatlardan kerakli ma’lumotlarni qidirish.
+- **Suhbat konteksti:** joriy sessiya davomida suhbat tarixini saqlash.
+- **Windows Desktop interfeysi:** PySide6 yordamida grafik chat oynasi.
+- **Fon jarayonlari:** QThread orqali AI so‘rovlarini interfeysni bloklamasdan bajarish.
+
+## Texnologiyalar
+
+| Texnologiya | Vazifasi |
 |---|---|
-| Python | Main programming language |
-| Claude Haiku | Large Language Model (LLM) |
-| LangChain | LLM and tool integration |
-| LangGraph | Agent workflow orchestration |
-| HuggingFace | Text embedding model |
-| ChromaDB | Vector database |
-| Sentence Transformers | Text embeddings |
-| Open-Meteo | Weather data |
-| python-dotenv | Environment variable management |
+| Python | Asosiy dasturlash tili |
+| Claude AI | Til modeli |
+| Anthropic API | AI modeliga ulanish |
+| LangChain | Vositalarni integratsiya qilish |
+| LangGraph | AI agent ish jarayonini boshqarish |
+| PySide6 | Desktop grafik interfeysi |
+| ChromaDB | Vektorlar bazasi |
+| Sentence Transformers | Matn embeddinglarini yaratish |
+| Open-Meteo | Ob-havo ma’lumotlari |
 
-## Project Structure
+## Loyiha tuzilmasi
 
 ```text
 personal-ai-assistant/
+│
+├── desktop/
+│   ├── workers/
+│   │   └── agent_worker.py
+│   ├── components/
+│   ├── styles/
+│   │   └── dark_theme.qss
+│   ├── __init__.py
+│   ├── __main__.py
+│   └── main_window.py
+│
+├── knowledge_base/
+│   └── assistant_guide.txt
+│
+├── rag/
+│   ├── ingestion.py
+│   └── retriever.py
+│
 ├── tools/
 │   ├── calculator.py
 │   ├── time_tool.py
 │   └── weather.py
-├── rag/
-│   ├── ingestion.py
-│   └── retriever.py
-├── knowledge_base/
-│   └── assistant_guide.txt
-├── app.py
+│
 ├── agent.py
+├── app.py
 ├── config.py
-├── .env.example
-├── .gitignore
 ├── requirements.txt
-└── README.md
+├── .env.example
+└── .gitignore
 ```
 
-## Architecture
+## Tizim arxitekturasi
 
-The project uses LangGraph to manage the AI agent workflow.
+Loyiha bir nechta asosiy qismlardan tashkil topgan:
 
-1. The user sends a message through the terminal.
-2. The agent receives the message and sends it to Claude.
-3. Claude decides whether a tool is needed.
-4. LangGraph routes the request to the appropriate tool.
-5. The tool executes the requested operation.
-6. The result is returned to Claude.
-7. Claude generates the final response.
+1. **Konfiguratsiya (`config.py`)**  
+   Muhit o‘zgaruvchilarini yuklaydi va AI modelini sozlaydi.
 
-## Available Tools
+2. **AI Agent (`agent.py`)**  
+   Claude AI modelini LangChain va LangGraph yordamida vositalar bilan bog‘laydi.
 
-- `calculator_tool` — performs mathematical calculations.
-- `time_tool` — retrieves the current date and time.
-- `weather_tool` — retrieves weather information.
-- `knowledge_search` — searches the local knowledge base.
+3. **Vositalar (`tools/`)**  
+   Kalkulyator, vaqt va ob-havo funksiyalarini taqdim etadi.
 
-## RAG Workflow
+4. **RAG tizimi (`rag/`)**  
+   Lokal hujjatlarni qayta ishlaydi, embeddinglar yaratadi, ChromaDB'da saqlaydi va kerakli ma’lumotlarni qidiradi.
 
-The Retrieval-Augmented Generation (RAG) system works as follows:
+5. **Desktop interfeys (`desktop/`)**  
+   PySide6 yordamida grafik suhbat oynasini taqdim etadi.
 
-1. Loads documents from the `knowledge_base` directory.
-2. Splits documents into smaller text chunks.
-3. Converts text chunks into numerical embeddings using `all-MiniLM-L6-v2`.
-4. Stores embeddings in ChromaDB.
-5. Retrieves relevant chunks using semantic similarity.
-6. Provides retrieved information to the AI agent.
+6. **Fon jarayoni (`desktop/workers/`)**  
+   AI so‘rovlarini alohida oqimda bajarib, desktop interfeysining qotib qolishining oldini oladi.
 
-## Conversation Memory
+## Tizim qanday ishlaydi?
 
-The application maintains conversation history during the current terminal session. This allows the assistant to use previous messages as context when answering follow-up questions.
+```text
+Foydalanuvchi xabari
+        |
+        v
+Desktop interfeys / Terminal
+        |
+        v
+LangGraph AI Agent
+        |
+        v
+Claude AI
+        |
+        v
+Kerakli vositani tanlash
+        |
+        +---- Kalkulyator
+        |
+        +---- Ob-havo
+        |
+        +---- Vaqt
+        |
+        +---- RAG bilimlar bazasi
+        |
+        v
+AI javobi
+        |
+        v
+Foydalanuvchi
+```
 
-Conversation history is not permanently stored between application restarts.
+## O‘rnatish
 
-## Installation
-
-### 1. Clone the repository
+### 1. Repozitoriyani yuklab olish
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/MumtozaxonMuxtarova/personal-ai-assistant.git
 cd personal-ai-assistant
 ```
 
-### 2. Create a virtual environment
+### 2. Virtual muhit yaratish
 
 ```bash
 python -m venv .venv
 ```
 
-### 3. Activate the environment
+### 3. Virtual muhitni faollashtirish
 
 Windows PowerShell:
 
@@ -108,70 +148,88 @@ Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+### 4. Kerakli kutubxonalarni o‘rnatish
 
-```bash
+```powershell
 python -m pip install -r requirements.txt
 ```
 
-### 5. Configure environment variables
+PySide6 hali o‘rnatilmagan bo‘lsa:
 
-Create a `.env` file in the project root:
+```powershell
+python -m pip install PySide6
+```
+
+### 5. API kalitini sozlash
+
+`.env.example` faylidan namuna sifatida foydalanib, `.env` faylini yarating.
+
+Unga Anthropic API kalitingizni kiriting:
 
 ```env
-ANTHROPIC_API_KEY=your_anthropic_api_key
+ANTHROPIC_API_KEY=your_api_key_here
 ```
 
-Replace the placeholder with your own API key. Never share or commit your `.env` file.
+**Muhim:** Haqiqiy API kalitini GitHub'ga yuklamang. `.env` fayli maxfiy saqlanishi kerak.
 
-### 6. Build the knowledge base
+## Dasturni ishga tushirish
 
-```bash
-python -m rag.ingestion
+### Windows Desktop ilovasi
+
+Loyiha asosiy papkasida virtual muhitni faollashtiring va quyidagi buyruqni bajaring:
+
+```powershell
+python -m desktop
 ```
 
-## Usage
+Bu PySide6 grafik interfeysini ishga tushiradi.
 
-Start the application:
+### Terminal versiyasi
 
-```bash
+```powershell
 python app.py
 ```
 
-You can then interact with the assistant through the terminal.
+## Hozirgi ishlab chiqish holati
 
-Example questions:
+Loyihada quyidagi imkoniyatlar amalga oshirilgan:
 
-- Hello!
-- What is 125 multiplied by 8?
-- What time is it in Tashkent?
-- What is the current weather in Tashkent?
-- How does RAG work in this project?
-- What is my favorite number?
+- Terminal orqali ishlaydigan AI yordamchi.
+- Claude AI integratsiyasi.
+- LangChain vositalari va LangGraph agent tizimi.
+- Kalkulyator, ob-havo va vaqt vositalari.
+- Lokal RAG bilimlar bazasi.
+- Joriy sessiya davomida suhbat tarixini saqlash.
+- PySide6 asosidagi dastlabki desktop interfeysi.
+- QThread orqali fon jarayonida AI so‘rovlarini bajarish.
+- `python -m desktop` orqali desktop ilovasini ishga tushirish.
 
-To exit the application:
+Desktop interfeysning dastlabki ishlaydigan versiyasi tayyor. Uning vizual dizayni va qo‘shimcha imkoniyatlari hali takomillashtirilmoqda.
 
-```text
-exit
-```
+## Hozirgi cheklovlar
 
-## Current Limitations
+- Ilova hozircha lokal Windows muhitida ishlaydi.
+- Claude AI bilan ishlash uchun faol Anthropic API kaliti va internet aloqasi kerak.
+- Suhbat tarixi hozircha joriy sessiya davomida saqlanadi.
+- Desktop interfeys dastlabki versiyada.
 
-- Conversation memory is available only during the current session.
-- The application requires an active internet connection for Claude API and weather requests.
-- The knowledge base currently uses local text documents.
-- The application runs through a terminal interface.
+## Kelajakdagi rejalar
 
-## Future Improvements
+- Desktop interfeys dizaynini yanada takomillashtirish.
+- Chat xabarlarini chiroyli formatda ko‘rsatish.
+- Suhbat tarixini doimiy saqlash.
+- Qo‘shimcha AI vositalari va integratsiyalar.
+- RAG hujjatlarini boshqarish imkoniyatlarini kengaytirish.
+- Windows uchun mustaqil o‘rnatiladigan ilova yaratish.
 
-- Persistent conversation memory.
-- Support for additional document formats.
-- More AI tools and integrations.
-- A graphical user interface.
-- Improved RAG retrieval and document management.
+## Muallif
 
-## Author
+**Imona**
 
-**Mumtozaxon**
+Artificial Intelligence Solutions and Applications yo‘nalishi talabasi.
 
-Artificial Intelligence Solutions and Applications Student
+GitHub: [MumtozaxonMuxtarova](https://github.com/MumtozaxonMuxtarova)
+
+---
+
+*Personal AI Assistant — sun’iy intellekt agentlari, amaliy vositalar va lokal bilimlar bazasini yagona yordamchida birlashtirish loyihasi.*

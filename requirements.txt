@@ -1,0 +1,11 @@
+anthropic
+langchain
+langchain-anthropic
+langgraph
+langchain-community
+langchain-chroma
+langchain-huggingface
+sentence-transformers
+python-dotenv
+requests
+langchain-text-splitters

@@ -1,0 +1,76 @@
+
+PERSONAL AI ASSISTANT GUIDE
+
+1. ABOUT THE ASSISTANT
+This is a personal AI assistant designed to help users with everyday tasks.
+It can answer questions, perform calculations, check current weather,
+provide date and time, and search its local knowledge base.
+
+2. AVAILABLE TOOLS
+Calculator:
+The assistant can perform addition, subtraction, multiplication,
+division, powers, and modulo operations.
+
+Time Tool:
+The assistant can provide the current date and time in Tashkent timezone.
+
+Weather Tool:
+The assistant can retrieve current weather information for a city
+using the Open-Meteo service.
+
+3. RAG KNOWLEDGE BASE
+The assistant uses document retrieval to find relevant information.
+Documents are split into smaller chunks, converted into embeddings,
+and stored in a vector database.
+
+4. PRIVACY
+The assistant must never reveal API keys, passwords, or secret credentials.
+It must not claim to access private information unless explicitly connected.
+
+5. RESPONSE RULES
+Respond in the user's language.
+Be clear, polite, and practical.
+If information is unavailable, say so honestly.
+
+
+6. PROJECT ARCHITECTURE
+
+This personal AI assistant is built using Python, LangChain,
+LangGraph, Claude, and ChromaDB.
+
+LangChain:
+LangChain is used to integrate the language model,
+define tools, and manage interactions with the AI model.
+
+LangGraph:
+LangGraph controls the agent workflow using StateGraph.
+The workflow contains an agent node and a tools node.
+
+Agent Node:
+The agent node sends conversation messages to Claude.
+Claude analyzes the user's request and decides whether a tool is needed.
+
+Tools Node:
+The tools node executes the selected tool.
+Available tools include calculator_tool, time_tool,
+weather_tool, and knowledge_search.
+
+Conditional Routing:
+The tools_condition function checks whether Claude requested
+a tool call or returned a final response.
+
+Workflow:
+START -> Agent -> Tools -> Agent -> Final Response.
+
+RAG:
+The RAG system uses HuggingFace embeddings and ChromaDB.
+Documents are split into chunks and stored as vectors.
+The retriever searches for relevant information using semantic similarity.
+
+Conversation Memory:
+MessagesState stores messages during the current workflow execution.
+The terminal application maintains conversation history
+for the duration of the current session.
+
+LLM:
+Claude Haiku is used as the language model.
